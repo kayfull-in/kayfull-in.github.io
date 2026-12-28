@@ -1039,6 +1039,225 @@ section {
 }
 
 /* ============================================================================
+   9:16 VERTICAL VIDEO SHOWCASE SECTION
+   ============================================================================ */
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.video-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a0c14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 37, 79, 0.65);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62), 0 0 34px rgba(255, 37, 79, 0.24);
+}
+
+.video-card-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease;
+  filter: brightness(0.76) saturate(1.08);
+}
+
+.video-card:hover .video-card-poster {
+  transform: scale(1.05);
+  filter: brightness(0.88) saturate(1.15);
+}
+
+.video-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 13, 0.55) 0%, rgba(7, 8, 13, 0.12) 40%, rgba(7, 8, 13, 0.9) 100%);
+  pointer-events: none;
+}
+
+.video-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 13px 0;
+}
+
+.video-ratio-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(7, 8, 13, 0.72);
+  border: 1px solid rgba(255, 37, 79, 0.48);
+  padding: 3px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.video-mode-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffd3dc;
+  background: rgba(255, 37, 79, 0.25);
+  border: 1px solid rgba(255, 37, 79, 0.4);
+  padding: 3px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.video-play-btn {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 37, 79, 0.92), rgba(147, 51, 234, 0.88));
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(255, 37, 79, 0.48);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.video-card:hover .video-play-btn {
+  transform: scale(1.1);
+  box-shadow: 0 12px 34px rgba(255, 37, 79, 0.68);
+}
+
+.video-card-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 14px;
+}
+
+.video-card-app-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.video-card-app-row img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.video-card-app-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ff9cb0;
+  line-height: 1.2;
+}
+
+.video-card-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 750;
+  line-height: 1.28;
+  color: #fff;
+}
+
+.video-card-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #c2cadc;
+  line-height: 1.35;
+}
+
+/* Vertical 9:16 Player inside Modal */
+.video-modal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.video-stage-9x16 {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #06070c;
+  border: 1px solid rgba(255, 37, 79, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+
+.video-stage-9x16 video,
+.video-stage-9x16 iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #000;
+}
+
+.video-stage-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.video-stage-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42);
+}
+
+.video-stage-fallback-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ============================================================================
    GUIDES / ARTICLES SECTION (RICH CONTENT FOR SEO & RSYA)
    ============================================================================ */
 
@@ -1655,6 +1874,10 @@ section {
     gap: 32px;
   }
 
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .guides-grid {
     grid-template-columns: 1fr;
   }
@@ -1671,6 +1894,15 @@ section {
 
   .apps-grid {
     grid-template-columns: 1fr;
+  }
+
+  .video-modal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-stage-9x16 {
+    max-width: 320px;
+    margin: 0 auto;
   }
 
   .hero-stats {
@@ -1757,6 +1989,7 @@ section {
 
         <nav class="nav-links" aria-label="Основная навигация">
           <a href="#apps" data-i18n="navApps">Приложения</a>
+          <a href="#videos" data-i18n="navVideos">Видео 9:16</a>
           <a href="#guides" data-i18n="navGuides">Обзоры</a>
           <a href="#about" data-i18n="navAbout">О разработчике</a>
           <a href="#contact" data-i18n="navContact">Контакты</a>
@@ -1895,6 +2128,31 @@ section {
         </div>
       </div>
 
+      <!-- ВИДЕО-ДЕМО ПРИЛОЖЕНИЙ (ФОРМАТ 9:16) -->
+      <section class="section-block reveal" id="videos">
+        <div class="container">
+          <div class="section-head-row">
+            <div>
+              <span class="section-kicker" data-i18n="videosKicker">Видео-демо · Формат 9:16</span>
+              <h2 class="section-title" data-i18n="videosTitle">Демонстрация приложений в действии</h2>
+              <p class="section-subtitle" data-i18n="videosSubtitle">
+                Короткие вертикальные видеообзоры (9:16), показывающие реальный интерфейс и игровой процесс. Нажмите на любую карточку для просмотра.
+              </p>
+            </div>
+            <a class="btn-secondary" href="https://vk.ru/clips/kayfull_in" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="videosAllVk">Все клипы в VK</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="videos-grid" id="videosGrid"></div>
+        </div>
+      </section>
+
       <!-- ПОЛЕЗНЫЕ ОБЗОРЫ И СОВЕТЫ (КОНТЕНТ ДЛЯ SEO И МОДЕРАЦИИ РСЯ) -->
       <section class="section-block reveal" id="guides">
         <div class="container">
@@ -1926,6 +2184,12 @@ section {
               <div class="dev-actions">
                 <a class="btn-primary" href="https://www.rustore.ru/catalog/developer/bx7vs6" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="aboutBtnProfile">Все приложения в RuStore</span>
+                </a>
+                <a class="btn-secondary" href="https://vk.ru/kayfull_in" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="aboutBtnVk">Страница в VK</span>
+                </a>
+                <a class="btn-secondary" href="https://kayfull-in.clients.site" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="aboutBtnLanding">Лендинг в Яндексе</span>
                 </a>
                 <a class="btn-secondary" href="mailto:kayfull.in@yandex.ru">
                   <span data-i18n="aboutBtnEmail">Написать разработчику</span>
@@ -1998,6 +2262,8 @@ section {
               <span class="email-pill">kayfull.in@yandex.ru</span>
               <button type="button" class="btn-secondary" id="copyEmailBtn" data-i18n="copyEmail">Скопировать email</button>
               <a class="btn-primary" href="mailto:kayfull.in@yandex.ru" data-i18n="openMail">Написать письмо</a>
+              <a class="btn-secondary" href="https://vk.ru/kayfull_in" target="_blank" rel="noopener noreferrer">VK</a>
+              <a class="btn-secondary" href="https://kayfull-in.clients.site" target="_blank" rel="noopener noreferrer" data-i18n="aboutBtnLanding">Лендинг в Яндексе</a>
               <a class="btn-secondary" href="https://github.com/kayfull-in" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
@@ -2019,6 +2285,8 @@ section {
         <div>© 2026 <strong>KAYFULL.IN</strong> · Khaybulin Dmitry — <span data-i18n="footerRights">Разработчик игр и приложений для Android</span></div>
         <div class="footer-links">
           <a href="https://www.rustore.ru/catalog/developer/bx7vs6" target="_blank" rel="noopener noreferrer" data-i18n="footerRustore">Профиль в RuStore</a>
+          <a href="https://vk.ru/kayfull_in" target="_blank" rel="noopener noreferrer">VK</a>
+          <a href="https://kayfull-in.clients.site" target="_blank" rel="noopener noreferrer" data-i18n="aboutBtnLanding">Лендинг в Яндексе</a>
           <a href="https://github.com/kayfull-in" target="_blank" rel="noopener noreferrer">GitHub</a>
           <button type="button" id="openPrivacyBtn" data-i18n="footerPrivacy">Политика конфиденциальности и реклама</button>
           <a href="mailto:kayfull.in@yandex.ru">kayfull.in@yandex.ru</a>
@@ -2059,6 +2327,9 @@ window.SITE_CONFIG = {
   brandName: "KAYFULL.IN",
   developerName: "Khaybulin Dmitry",
   rustoreDevUrl: "https://www.rustore.ru/catalog/developer/bx7vs6",
+  vkUrl: "https://vk.ru/kayfull_in",
+  vkClipsUrl: "https://vk.ru/clips/kayfull_in",
+  yandexLandingUrl: "https://kayfull-in.clients.site",
   githubUrl: "https://github.com/kayfull-in",
   email: "kayfull.in@yandex.ru",
 
@@ -2630,6 +2901,147 @@ window.APPS_DATA = [
 ];
 
 /* ============================================================================
+   ВИДЕО-ДЕМО ПРИЛОЖЕНИЙ (ФОРМАТ 9:16 — ВЕРТИКАЛЬНЫЕ РОЛИКИ)
+   ============================================================================
+   Чтобы подключить свой MP4-файл на GitHub Pages:
+     Просто загрузите файл в папку videos/ с точным именем из поля mp4 ниже!
+     Например: videos/autocar2.mp4
+   Если файла в папке videos/ ещё нет, плеер автоматически предложит
+   открыть ролик в VK Клипах.
+   ============================================================================ */
+
+window.VIDEOS_DATA = [
+  {
+    appId: "autocar2",
+    mp4: "videos/autocar2.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239117",
+    ru: {
+      title: "Видеорегистратор DXG — обзор в действии",
+      subtitle: "Циклическая запись, 4K и работа с выключенным экраном",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "DXG Dashcam — Live Demo",
+      subtitle: "Loop recording, 4K capture & screen-off mode",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "inventorisklad",
+    mp4: "videos/inventorisklad.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239114",
+    ru: {
+      title: "Склад-Инвентори-Сканер — демонстрация",
+      subtitle: "Сканирование штрихкодов, полки и экспорт в Excel/PDF",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Warehouse Inventory Scanner — Demo",
+      subtitle: "Barcode scanning, shelf tracking & Excel/PDF export",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "shibzick",
+    mp4: "videos/shibzick.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239098",
+    ru: {
+      title: "Домашний питомец Шибзик — геймплей",
+      subtitle: "Уход за щенком, распорядок дня и эмоции питомца",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Shibzik Virtual Puppy — Gameplay",
+      subtitle: "Daily routine, feeding, walks & puppy reactions",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "alchemistquiz",
+    mp4: "videos/alchemistquiz.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239102",
+    ru: {
+      title: "Алхимик таблицы Менделеева — геймплей",
+      subtitle: "118 элементов, 3 режима сложности и звания",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Periodic Table Alchemist — Gameplay",
+      subtitle: "118 elements, 3 difficulty modes & alchemy ranks",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "countryquiz",
+    mp4: "videos/countryquiz.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239095",
+    ru: {
+      title: "Атлас столиц — как проходит игра",
+      subtitle: "Флаги мира, уровни по 10 вопросов и повтор ошибок",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Capitals Atlas — Quiz Walkthrough",
+      subtitle: "World flags, 10-question levels & mistake review",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "mathmasters",
+    mp4: "videos/mathmasters.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239110",
+    ru: {
+      title: "Математический тренер — игровой процесс",
+      subtitle: "Устный счёт с плавным ростом сложности",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Math Trainer — Gameplay Preview",
+      subtitle: "Mental arithmetic with progressive difficulty",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "testyourself",
+    mp4: "videos/testyourself.mp4",
+    embedUrl: "",
+    vkClipUrl: "https://vk.ru/clip806747733_456239116",
+    ru: {
+      title: "Психо-Тесты + IQ — обзор приложения",
+      subtitle: "5 методик самопознания и сохранение истории",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Psycho-Tests + IQ — App Walkthrough",
+      subtitle: "5 self-assessment tests & local result history",
+      duration: "9:16 · MP4"
+    }
+  },
+  {
+    appId: "russiangrammar",
+    mp4: "videos/russiangrammar.mp4",
+    embedUrl: "",
+    vkClipUrl: "",
+    ru: {
+      title: "Русский грамотей — обзор тренажёра",
+      subtitle: "Орфография, пунктуация, тесты и разбор сложных правил",
+      duration: "9:16 · MP4"
+    },
+    en: {
+      title: "Russian Grammar — Trainer Demo",
+      subtitle: "Spelling, punctuation, quizzes & clear rule explanations",
+      duration: "9:16 · MP4"
+    }
+  }
+];
+
+/* ============================================================================
    ПОЛЕЗНЫЕ СТАТЬИ И ОБЗОРЫ (УСИЛИВАЮТ SEO И ПОМОГАЮТ ПРОЙТИ МОДЕРАЦИЮ РСЯ)
    ============================================================================ */
 
@@ -2732,6 +3144,7 @@ window.UI_TRANSLATIONS = {
   ru: {
     pageTitle: "KAYFULL.IN — Игры и полезные приложения от Khaybulin Dmitry (RuStore)",
     navApps: "Приложения",
+    navVideos: "Видео 9:16",
     navGuides: "Обзоры",
     navAbout: "О разработчике",
     navContact: "Контакты",
@@ -2775,6 +3188,15 @@ window.UI_TRANSLATIONS = {
     modalAndroid: "Система",
     modalAge: "Возраст",
     modalVerifiedNote: "Проверено вручную и антивирусом RuStore",
+    modalWatchVideo: "Смотреть видео-демо",
+    videosKicker: "Видео-демо · Формат 9:16",
+    videosTitle: "Демонстрация приложений в действии",
+    videosSubtitle: "Короткие вертикальные видеообзоры (9:16), показывающие реальный интерфейс и игровой процесс. Нажмите на любую карточку для просмотра.",
+    videosAllVk: "Все клипы в VK",
+    videoWatchBtn: "Смотреть видео",
+    videoOpenVkClip: "Открыть видео-демо в VK Клипах",
+    videoMp4Notice: "Видео-демо 9:16 можно смотреть в VK Клипах, а также подключить прямым файлом MP4 или встроенным плеером VK/RuTube прямо здесь.",
+    videoAlsoViewApp: "Открыть карточку приложения",
     guidesKicker: "Полезные материалы",
     guidesTitle: "Обзоры и советы по приложениям",
     guidesSubtitle: "Подробные разборы, сценарии использования и советы — читайте прямо на сайте.",
@@ -2792,10 +3214,12 @@ window.UI_TRANSLATIONS = {
     principle4Title: "Развитие проектов",
     principle4Desc: "Обновления библиотек, новые функции и внимание к отзывам пользователей.",
     aboutBtnProfile: "Все приложения в RuStore",
+    aboutBtnVk: "Страница в VK",
+    aboutBtnLanding: "Лендинг в Яндексе",
     aboutBtnEmail: "Написать разработчику",
-    contactKicker: "Обратная связь",
+    contactKicker: "Обратная связь и сотрудничество",
     contactTitle: "Связаться с Khaybulin Dmitry",
-    contactSubtitle: "Есть идеи, предложения по новым приложениям или нашли неточность в вопросе? Напишите на почту разработчика — все сообщения читаются.",
+    contactSubtitle: "Открыт к новым проектам и сотрудничеству! Если вам нужно приложение или игра под вашу задачу, есть идеи или предложения — пишите на почту или в VK, обсудим детали.",
     copyEmail: "Скопировать email",
     copiedEmail: "Email скопирован!",
     openMail: "Написать письмо",
@@ -2814,6 +3238,7 @@ window.UI_TRANSLATIONS = {
   en: {
     pageTitle: "KAYFULL.IN — Android Games & Useful Apps by Khaybulin Dmitry (RuStore)",
     navApps: "Apps",
+    navVideos: "Videos 9:16",
     navGuides: "Guides",
     navAbout: "Developer",
     navContact: "Contact",
@@ -2857,6 +3282,15 @@ window.UI_TRANSLATIONS = {
     modalAndroid: "Requires",
     modalAge: "Rated",
     modalVerifiedNote: "Manually & antivirus verified on RuStore",
+    modalWatchVideo: "Watch Video Demo",
+    videosKicker: "Video Demos · 9:16 Format",
+    videosTitle: "Apps & Games in Action",
+    videosSubtitle: "Short vertical 9:16 video demos showcasing real interfaces and gameplay. Click any card to watch.",
+    videosAllVk: "All VK Clips",
+    videoWatchBtn: "Watch demo",
+    videoOpenVkClip: "Watch Video Demo on VK Clips",
+    videoMp4Notice: "Watch instantly on VK Clips, or play inline right here once direct 9:16 MP4 or VK/RuTube embed links are connected.",
+    videoAlsoViewApp: "Open app details",
     guidesKicker: "Editorial Guides",
     guidesTitle: "App Guides & Practical Tips",
     guidesSubtitle: "In-depth tips, workflows, and overviews written for users of these apps.",
@@ -2874,10 +3308,12 @@ window.UI_TRANSLATIONS = {
     principle4Title: "Active Updates",
     principle4Desc: "Regular SDK updates, new content, and real attention to user feedback.",
     aboutBtnProfile: "All Apps on RuStore",
+    aboutBtnVk: "VK Page",
+    aboutBtnLanding: "Yandex Landing",
     aboutBtnEmail: "Email Developer",
-    contactKicker: "Get in Touch",
+    contactKicker: "Contact & Collaboration",
     contactTitle: "Contact Khaybulin Dmitry",
-    contactSubtitle: "Have feedback, feature requests, or spotted a question update? Feel free to reach out directly by email.",
+    contactSubtitle: "Open to new projects and collaboration! If you need a custom Android app or game, have feedback, or want to discuss an idea — reach out via email or VK.",
     copyEmail: "Copy email",
     copiedEmail: "Email copied!",
     openMail: "Send email",
@@ -2906,6 +3342,7 @@ window.UI_TRANSLATIONS = {
 
   const config = window.SITE_CONFIG || {};
   const apps = window.APPS_DATA || [];
+  const videos = window.VIDEOS_DATA || [];
   const guides = window.GUIDES_DATA || [];
   const translations = window.UI_TRANSLATIONS || {};
 
@@ -2914,6 +3351,7 @@ window.UI_TRANSLATIONS = {
     filter: "all",
     search: "",
     activeModalApp: null,
+    activeVideoIdx: null,
     activeGuideId: null,
     activePrivacy: false,
     galleryIndex: 0
@@ -2969,12 +3407,15 @@ window.UI_TRANSLATIONS = {
     renderHeroShowcase();
     renderFilterCounts();
     renderApps();
+    renderVideos();
     renderGuides();
     renderAdPlaceholders();
 
     // Если открыто модальное окно — перерисуем его на выбранном языке
     if (state.activeModalApp) {
       openAppModal(state.activeModalApp, state.galleryIndex);
+    } else if (state.activeVideoIdx !== null) {
+      openVideoModal(state.activeVideoIdx);
     } else if (state.activeGuideId) {
       openGuideModal(state.activeGuideId);
     } else if (state.activePrivacy) {
@@ -3141,6 +3582,178 @@ window.UI_TRANSLATIONS = {
   }
 
   /* --------------------------------------------------------------------------
+     ВИДЕО-ДЕМО (ФОРМАТ 9:16 — ВЕРТИКАЛЬНЫЕ КАРТОЧКИ И ПЛЕЕР)
+     -------------------------------------------------------------------------- */
+
+  function renderVideos() {
+    const grid = document.getElementById("videosGrid");
+    if (!grid) return;
+
+    if (!videos.length) {
+      grid.innerHTML = "";
+      return;
+    }
+
+    grid.innerHTML = videos
+      .map((v, idx) => {
+        const app = apps.find((a) => a.id === v.appId);
+        if (!app) return "";
+        const appLoc = app[state.lang];
+        const vLoc = v[state.lang];
+        const poster = (app.screens && (app.screens[1] || app.screens[0])) || app.icon;
+        const modeLabel = v.mp4 ? "MP4" : v.embedUrl ? "LIVE" : "VK 9:16";
+
+        return `
+          <button type="button" class="video-card" data-open-video="${idx}" aria-label="${escapeHtml(vLoc.title)}">
+            <img class="video-card-poster" src="${escapeHtml(poster)}" alt="${escapeHtml(vLoc.title)}" loading="lazy" />
+            <div class="video-card-scrim"></div>
+
+            <div class="video-card-top">
+              <span class="video-ratio-pill">9:16</span>
+              <span class="video-mode-pill">${escapeHtml(modeLabel)}</span>
+            </div>
+
+            <span class="video-play-btn" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </span>
+
+            <div class="video-card-bottom">
+              <div class="video-card-app-row">
+                <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(appLoc.title)}" loading="lazy" />
+                <span class="video-card-app-name">${escapeHtml(appLoc.title)}</span>
+              </div>
+              <h3 class="video-card-title">${escapeHtml(vLoc.title)}</h3>
+              <p class="video-card-sub">${escapeHtml(vLoc.subtitle)}</p>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-open-video]").forEach((card) => {
+      card.addEventListener("click", () => openVideoModal(Number(card.dataset.openVideo)));
+    });
+  }
+
+  function openVideoModal(videoIdx) {
+    const v = videos[videoIdx];
+    if (!v) return;
+    const app = apps.find((a) => a.id === v.appId);
+    if (!app) return;
+
+    state.activeVideoIdx = videoIdx;
+    state.activeModalApp = null;
+    state.activeGuideId = null;
+    state.activePrivacy = false;
+
+    const appLoc = app[state.lang];
+    const vLoc = v[state.lang];
+    const poster = (app.screens && app.screens[0]) || app.icon;
+    const overlay = document.getElementById("mainModal");
+    const content = document.getElementById("modalContent");
+    if (!overlay || !content) return;
+
+    const fallbackNotice = v.vkClipUrl
+      ? t("videoMp4Notice")
+      : state.lang === "ru"
+      ? "Видео для этого приложения подгружается из папки videos/ на GitHub. Также вы можете посмотреть скриншоты в карточке приложения или установить его в RuStore."
+      : "The demo video loads from the videos/ folder on GitHub. You can also view screenshots in the app card or install it on RuStore.";
+
+    const fallbackHtml = `
+      <div class="video-stage-fallback">
+        <img src="${escapeHtml(poster)}" alt="${escapeHtml(appLoc.title)}" />
+        <div class="video-stage-fallback-inner">
+          <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(appLoc.title)}" style="position: static; width: 68px; height: 68px; border-radius: 16px; filter: none; border: 2px solid rgba(255,255,255,0.28); box-shadow: 0 10px 26px rgba(0,0,0,0.5);" />
+          <span class="video-ratio-pill">${escapeHtml(vLoc.duration)}</span>
+          <p style="margin: 0; font-size: 0.85rem; color: #e2e8f0; line-height: 1.45;">${escapeHtml(fallbackNotice)}</p>
+          ${
+            v.vkClipUrl
+              ? `<a class="btn-primary" href="${escapeHtml(v.vkClipUrl)}" target="_blank" rel="noopener noreferrer" style="width: 100%; padding: 11px 16px; font-size: 0.86rem;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>${escapeHtml(t("videoOpenVkClip"))}</span>
+                </a>`
+              : `<a class="btn-primary" href="${escapeHtml(app.rustoreUrl)}" target="_blank" rel="noopener noreferrer" style="width: 100%; padding: 11px 16px; font-size: 0.86rem;">
+                  <span>${escapeHtml(t("modalInstall"))}</span>
+                </a>`
+          }
+        </div>
+      </div>
+    `;
+
+    let playerHtml = "";
+    if (v.mp4) {
+      playerHtml = `
+        <video id="demoVideoPlayer" controls playsinline preload="metadata" poster="${escapeHtml(poster)}">
+          <source src="${escapeHtml(v.mp4)}" type="video/mp4" />
+        </video>
+      `;
+    } else if (v.embedUrl) {
+      playerHtml = `
+        <iframe src="${escapeHtml(v.embedUrl)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${escapeHtml(vLoc.title)}"></iframe>
+      `;
+    } else {
+      playerHtml = fallbackHtml;
+    }
+
+    const featuresHtml = (appLoc.features || [])
+      .slice(0, 4)
+      .map((f) => `<li><span class="feature-bullet">▸</span><span>${escapeHtml(f)}</span></li>`)
+      .join("");
+
+    content.innerHTML = `
+      <div class="video-modal-layout" style="padding-right: 36px;">
+        <div class="video-stage-9x16">${playerHtml}</div>
+        <div>
+          <div class="video-card-app-row" style="margin-bottom: 10px;">
+            <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(appLoc.title)}" style="width: 44px; height: 44px; border-radius: 12px;" />
+            <div>
+              <span class="app-cat-badge ${app.category === "games" ? "games" : "tools"}">${escapeHtml(appLoc.categoryLabel)}</span>
+              <div style="font-weight: 700; font-size: 0.92rem; margin-top: 2px;">${escapeHtml(appLoc.title)}</div>
+            </div>
+          </div>
+
+          <h2 class="modal-app-title" style="font-size: 1.35rem; margin-bottom: 8px;">${escapeHtml(vLoc.title)}</h2>
+          <p style="margin: 0 0 16px; color: var(--text-secondary); font-size: 0.93rem;">${escapeHtml(vLoc.subtitle)}</p>
+
+          <ul class="modal-features" style="margin-bottom: 18px;">${featuresHtml}</ul>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn-primary" href="${escapeHtml(app.rustoreUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 11px 18px; font-size: 0.88rem;">
+              <span>${escapeHtml(t("modalInstall"))}</span>
+            </a>
+            <button type="button" class="btn-secondary" id="videoOpenAppBtn" style="padding: 11px 16px; font-size: 0.86rem;">
+              <span>${escapeHtml(t("videoAlsoViewApp"))}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const openAppBtn = document.getElementById("videoOpenAppBtn");
+    if (openAppBtn) {
+      openAppBtn.addEventListener("click", () => openAppModal(app.id, 0));
+    }
+
+    // Если MP4 ещё не загружен в папку videos/, аккуратно показываем запасной экран VK Клипа
+    const videoEl = document.getElementById("demoVideoPlayer");
+    if (videoEl) {
+      const onVideoMissing = () => {
+        const stage = videoEl.closest(".video-stage-9x16");
+        if (stage) stage.innerHTML = fallbackHtml;
+      };
+      videoEl.addEventListener("error", onVideoMissing);
+      const sourceEl = videoEl.querySelector("source");
+      if (sourceEl) sourceEl.addEventListener("error", onVideoMissing);
+    }
+
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  /* --------------------------------------------------------------------------
      ПОЛЕЗНЫЕ СТАТЬИ И ОБЗОРЫ
      -------------------------------------------------------------------------- */
 
@@ -3193,6 +3806,7 @@ window.UI_TRANSLATIONS = {
     if (!app) return;
 
     state.activeModalApp = appId;
+    state.activeVideoIdx = null;
     state.activeGuideId = null;
     state.activePrivacy = false;
     state.galleryIndex = Math.max(0, Math.min(screenIndex, (app.screens || []).length - 1));
@@ -3237,20 +3851,34 @@ window.UI_TRANSLATIONS = {
       `
       : "";
 
+    const relatedVideoIdx = videos.findIndex((v) => v.appId === app.id);
+    const watchVideoBtnHtml =
+      relatedVideoIdx >= 0
+        ? `
+          <button type="button" class="btn-secondary" id="modalWatchVideoBtn" style="padding: 10px 18px; font-size: 0.88rem; margin-top: 6px; margin-left: 8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>${escapeHtml(t("modalWatchVideo"))}</span>
+          </button>
+        `
+        : "";
+
     content.innerHTML = `
       <div class="modal-app-header">
         <img class="modal-app-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(loc.title)}" />
         <div>
           <span class="app-cat-badge ${app.category === "games" ? "games" : "tools"}">${escapeHtml(loc.categoryLabel)}</span>
           <h2 class="modal-app-title" style="margin-top: 8px;">${escapeHtml(loc.title)}</h2>
-          <a class="btn-primary" href="${escapeHtml(app.rustoreUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 10px 20px; font-size: 0.88rem; margin-top: 6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>${escapeHtml(t("modalInstall"))}</span>
-          </a>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <a class="btn-primary" href="${escapeHtml(app.rustoreUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 10px 20px; font-size: 0.88rem; margin-top: 6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>${escapeHtml(t("modalInstall"))}</span>
+            </a>
+            ${watchVideoBtnHtml}
+          </div>
         </div>
       </div>
 
@@ -3309,7 +3937,11 @@ window.UI_TRANSLATIONS = {
       </div>
     `;
 
-    // Обработчики галереи
+    // Обработчики галереи и кнопки видео
+    const watchBtn = document.getElementById("modalWatchVideoBtn");
+    if (watchBtn && relatedVideoIdx >= 0) {
+      watchBtn.addEventListener("click", () => openVideoModal(relatedVideoIdx));
+    }
     const prevBtn = document.getElementById("galleryPrev");
     const nextBtn = document.getElementById("galleryNext");
     const mainImg = document.getElementById("galleryMainImg");
@@ -3421,10 +4053,13 @@ window.UI_TRANSLATIONS = {
 
   function closeMainModal() {
     const overlay = document.getElementById("mainModal");
+    const content = document.getElementById("modalContent");
     if (!overlay) return;
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
+    if (content) content.innerHTML = "";
     state.activeModalApp = null;
+    state.activeVideoIdx = null;
     state.activeGuideId = null;
     state.activePrivacy = false;
     document.body.style.overflow = "";
