@@ -1953,12 +1953,14 @@ section {
 
   <!--
     ========================================================================
-    ЯНДЕКС РСЯ: ПОДКЛЮЧЕНИЕ ЗАГРУЗЧИКА РЕКЛАМЫ
-    Раскомментируйте строку ниже ТОЛЬКО после того, как сайт пройдёт модерацию
-    в кабинете https://partner.yandex.ru/ и вы создадите рекламные блоки!
+    ЯНДЕКС РСЯ: ЗАГРУЗЧИК РЕКЛАМЫ (установлен ОДИН раз на страницу)
+    Код взят из кабинета https://partner.yandex.ru/ без изменений.
+    Сами рекламные блоки вызываются в data/apps.js -> SITE_CONFIG.ads.slots
     ========================================================================
   -->
-  <!-- <script src="https://yandex.ru/ads/system/context.js" async></script> -->
+  <!-- Yandex.RTB -->
+  <script>window.yaContextCb=window.yaContextCb||[]</script>
+  <script src="https://yandex.ru/ads/system/context.js" async></script>
 </head>
 <body>
   <!-- Фоновые анимации: переливающееся свечение, сетка и кибер-частицы -->
@@ -2311,6 +2313,60 @@ section {
   <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!--
+    ========================================================================
+    ДОПОЛНИТЕЛЬНЫЕ БЛОКИ РСЯ (сейчас ВЫКЛЮЧЕНЫ — включайте по желанию)
+    ========================================================================
+    Эти блоки показывают рекламу поверх содержимого на телефоне.
+    Правила РСЯ запрещают, чтобы реклама мешала пользователю и перекрывала
+    кнопки, поэтому включать их стоит осторожно и не все сразу.
+
+    ЧТОБЫ ВКЛЮЧИТЬ — удалите символы комментария вокруг нужного блока
+    (строки, начинающиеся с «!--» и заканчивающиеся «--»).
+
+    Блок R-A-20758551-3 — «липкий» баннер вверху экрана телефона:
+
+    !-- Yandex.RTB R-A-20758551-3 --
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-3",
+            "type": "topAd"
+        })
+    })
+    </script>
+    !-- /Yandex.RTB --
+
+    Блок R-A-20758551-2 — полноэкранная реклама (overlay) на телефоне:
+
+    !-- Yandex.RTB R-A-20758551-2 --
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-2",
+            "type": "overlay",
+            "platform": "touch"
+        })
+    })
+    </script>
+    !-- /Yandex.RTB --
+
+    Блок R-A-20758551-6 — ещё одна полноэкранная реклама (overlay):
+
+    !-- Yandex.RTB R-A-20758551-6 --
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-6",
+            "type": "overlay",
+            "platform": "touch"
+        })
+    })
+    </script>
+    !-- /Yandex.RTB --
+    ========================================================================
+  -->
+
   <script>
 /* ============================================================================
    НАСТРОЙКИ САЙТА И РЕКЛАМЫ ЯНДЕКС РСЯ (РЕДАКТИРУЙТЕ ЭТОТ ФАЙЛ)
@@ -2335,13 +2391,27 @@ window.SITE_CONFIG = {
 
   // Настройки рекламных слотов Яндекс РСЯ
   ads: {
-    // Когда пройдёте модерацию РСЯ — поменяйте false на true и вставьте свои ID блоков
-    enabled: false,
-    // ID ваших блоков из кабинета РСЯ (пример: "R-A-1234567-1")
+    // Реклама включена (блоки созданы в кабинете https://partner.yandex.ru/)
+    enabled: true,
+    // Ваши реальные ID блоков из кабинета РСЯ
     slots: {
-      topBanner: "",    // Слот #1: Горизонтальный адаптивный баннер сверху
-      midBanner: "",    // Слот #2: Баннер между разделами
-      footerFeed: ""    // Слот #3: Рекламная лента в подвале (после основного контента)
+      // Слот #1: баннер сверху, после первого экрана (стандартный блок)
+      topBanner: { blockId: "R-A-20758551-1", type: "" },
+      // Слот #2: рекламная лента между разделами «Приложения» и «Видео-демо»
+      midBanner: { blockId: "R-A-20758551-4", type: "feed" },
+      // Слот #3: рекламная лента в конце страницы, перед подвалом
+      footerFeed: { blockId: "R-A-20758551-5", type: "feed" }
+    },
+    // Дополнительно в кабинете созданы блоки (по умолчанию ВЫКЛЮЧЕНЫ,
+    // чтобы реклама не мешала читателю и не мешала модерации РСЯ):
+    //   R-A-20758551-2 — overlay (полноэкранная реклама на телефоне)
+    //   R-A-20758551-3 — topAd (липкий баннер вверху экрана телефона)
+    //   R-A-20758551-6 — overlay (полноэкранная реклама на телефоне)
+    // Код для их включения лежит в index.html перед </body> (в комментариях).
+    extra: {
+      overlayTouch: "R-A-20758551-2",
+      topAd: "R-A-20758551-3",
+      overlayTouch2: "R-A-20758551-6"
     }
   }
 };
@@ -4091,29 +4161,46 @@ window.UI_TRANSLATIONS = {
     const slots = (config.ads && config.ads.slots) || {};
 
     const slotMeta = [
-      { elId: "adSlotTop", key: "topBanner", titleKey: "adSlot1Title", subKey: "adSlot1Sub", renderId: "yandex_rtb_top" },
-      { elId: "adSlotMid", key: "midBanner", titleKey: "adSlot2Title", subKey: "adSlot2Sub", renderId: "yandex_rtb_mid" },
-      { elId: "adSlotFooter", key: "footerFeed", titleKey: "adSlot3Title", subKey: "adSlot3Sub", renderId: "yandex_rtb_footer" }
+      { elId: "adSlotTop", key: "topBanner", titleKey: "adSlot1Title", subKey: "adSlot1Sub" },
+      { elId: "adSlotMid", key: "midBanner", titleKey: "adSlot2Title", subKey: "adSlot2Sub" },
+      { elId: "adSlotFooter", key: "footerFeed", titleKey: "adSlot3Title", subKey: "adSlot3Sub" }
     ];
 
     slotMeta.forEach((meta) => {
       const box = document.getElementById(meta.elId);
       if (!box) return;
 
-      const blockId = (slots[meta.key] || "").trim();
+      const cfg = slots[meta.key] || "";
+      const blockId = (typeof cfg === "string" ? cfg : cfg.blockId || "").trim();
+      const blockType = typeof cfg === "object" && cfg ? (cfg.type || "").trim() : "";
+      const renderId = "yandex_rtb_" + blockId.replace(/[^A-Za-z0-9_-]/g, "");
+
       if (adsEnabled && blockId) {
         box.setAttribute("data-live", "true");
-        const safeBlockId = escapeHtml(blockId);
-        box.innerHTML = `<div id="${meta.renderId}"></div>`;
+        box.innerHTML = `<div id="${renderId}"></div>`;
         window.yaContextCb = window.yaContextCb || [];
         window.yaContextCb.push(() => {
           if (window.Ya && window.Ya.Context && window.Ya.Context.AdvManager) {
-            window.Ya.Context.AdvManager.render({
-              blockId: blockId,
-              renderTo: meta.renderId
-            });
+            const params = { blockId: blockId, renderTo: renderId };
+            if (blockType) params.type = blockType;
+            window.Ya.Context.AdvManager.render(params);
           }
         });
+
+        // Страховка: если Яндекс не успел отрисовать блок (нет сети, локальный
+        // просмотр файла, включён блокировщик рекламы) — показываем аккуратную
+        // заглушку вместо пустого места.
+        window.setTimeout(() => {
+          const target = document.getElementById(renderId);
+          if (target && target.children.length === 0 && !target.textContent.trim()) {
+            box.setAttribute("data-live", "false");
+            box.innerHTML = `
+              <span class="ad-demo-badge">RSYa Ready</span>
+              <div class="ad-demo-title">${escapeHtml(t(meta.titleKey))}</div>
+              <div class="ad-demo-sub">${escapeHtml(t(meta.subKey))}</div>
+            `;
+          }
+        }, 6000);
       } else {
         box.setAttribute("data-live", "false");
         box.innerHTML = `
