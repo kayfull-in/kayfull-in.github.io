@@ -666,10 +666,22 @@ section {
 }
 
 .ad-slot-box[data-live="true"] {
+  display: block;
+  width: 100%;
   border: none;
   background: transparent;
-  padding: 4px 0;
-  min-height: auto;
+  padding: 0;
+  min-height: 0;
+  overflow: visible;
+  text-align: center;
+}
+
+/* Контейнер, в который Яндекс вставляет свой баннер, должен иметь полную ширину,
+   иначе скрипт РСЯ получает ширину 0 и ничего не отрисовывает */
+.ad-slot-box[data-live="true"] > div {
+  width: 100%;
+  min-width: 100%;
+  margin: 0 auto;
 }
 
 .ad-slot-box.ad-feed-box {
@@ -4190,17 +4202,27 @@ window.UI_TRANSLATIONS = {
         // Страховка: если Яндекс не успел отрисовать блок (нет сети, локальный
         // просмотр файла, включён блокировщик рекламы) — показываем аккуратную
         // заглушку вместо пустого места.
-        window.setTimeout(() => {
+        const showAdFallback = () => {
+          box.setAttribute("data-live", "false");
+          box.innerHTML = `
+            <span class="ad-demo-badge">RSYa Ready</span>
+            <div class="ad-demo-title">${escapeHtml(t(meta.titleKey))}</div>
+            <div class="ad-demo-sub">${escapeHtml(t(meta.subKey))}</div>
+          `;
+        };
+
+        const checkAd = () => {
           const target = document.getElementById(renderId);
-          if (target && target.children.length === 0 && !target.textContent.trim()) {
-            box.setAttribute("data-live", "false");
-            box.innerHTML = `
-              <span class="ad-demo-badge">RSYa Ready</span>
-              <div class="ad-demo-title">${escapeHtml(t(meta.titleKey))}</div>
-              <div class="ad-demo-sub">${escapeHtml(t(meta.subKey))}</div>
-            `;
+          if (!target) return;
+          const filled = target.children.length > 0 || Boolean(target.textContent.trim());
+          if (filled) return;                       // реклама отрисовалась — ничего не трогаем
+          if (!window.Ya || !window.Ya.Context) {   // скрипт Яндекса не загрузился
+            showAdFallback();
           }
-        }, 6000);
+        };
+
+        window.setTimeout(checkAd, 6000);
+        window.setTimeout(checkAd, 20000);
       } else {
         box.setAttribute("data-live", "false");
         box.innerHTML = `
