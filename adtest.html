@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Проверка рекламы РСЯ — KAYFULL.IN</title>
+<meta name="robots" content="noindex, nofollow" />
+<!-- Yandex.RTB -->
+<script>window.yaContextCb=window.yaContextCb||[]</script>
+<script src="https://yandex.ru/ads/system/context.js" async id="yaLoader"></script>
+<style>
+  body { margin: 0; padding: 24px 16px 60px; background: #0b0e16; color: #e8ecf5;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; }
+  p.sub { color: #9aa4b8; font-size: 0.92rem; margin: 0 0 22px; }
+  .panel { border: 1px solid #2a3145; border-radius: 12px; padding: 16px 18px; background: #121725; margin-bottom: 26px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 12px; color: #ff8098; }
+  .row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #232a3b; font-size: 0.9rem; }
+  .row:last-child { border-bottom: none; }
+  .row b { min-width: 250px; color: #cdd6e6; font-weight: 600; }
+  .ok { color: #4ade80; font-weight: 700; }
+  .bad { color: #ff5c78; font-weight: 700; }
+  .wait { color: #fbbf24; font-weight: 700; }
+  .slot { border: 1px dashed #ff254f55; border-radius: 12px; padding: 10px; margin: 0 0 10px; background: #0f1420; min-height: 100px; }
+  .slot-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8b95ab; margin-bottom: 8px; }
+  .text-block { color: #b9c2d4; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Проверка рекламных блоков Яндекс РСЯ</h1>
+  <p class="sub">Служебная страница разработчика Khaybulin Dmitry (KAYFULL.IN). Здесь находятся ровно те коды блоков,
+  которые выдал кабинет РСЯ, без лишних стилей и скриптов — чтобы понять, показывает ли Яндекс рекламу на этом домене.</p>
+
+  <div class="panel">
+    <h2>Результаты проверки</h2>
+    <div class="row"><b>Загрузчик Яндекса (context.js)</b><span id="st-loader" class="wait">проверяю…</span></div>
+    <div class="row"><b>Объект Ya.Context.AdvManager</b><span id="st-ya" class="wait">проверяю…</span></div>
+    <div class="row"><b>Блок R-A-20758551-1 (стандартный)</b><span id="st-b1" class="wait">проверяю…</span></div>
+    <div class="row"><b>Блок R-A-20758551-4 (лента / feed)</b><span id="st-b4" class="wait">проверяю…</span></div>
+    <div class="row"><b>Блок R-A-20758551-5 (лента / feed)</b><span id="st-b5" class="wait">проверяю…</span></div>
+    <div class="row"><b>Блокировщик рекламы в браузере</b><span id="st-block" class="wait">проверяю…</span></div>
+  </div>
+
+  <div class="text-block">
+    <p><strong>О разработчике.</strong> Khaybulin Dmitry — независимый разработчик мобильных игр и приложений для Android.
+    Все приложения публикуются в российском магазине RuStore и распространяются бесплатно, без скрытых платежей.
+    Среди проектов: видеорегистратор DXG, складской сканер штрихкодов «Склад-Инвентори-Сканер», виртуальный питомец «Шибзик»,
+    тренажёры «Математический тренер» и «Русский грамотей», викторины «Алхимик таблицы Менделеева» и «Атлас столиц»,
+    сборник «Психо-Тесты + IQ» и справочник «Автокоды».</p>
+    <p>Ниже размещены рекламные блоки Рекламной сети Яндекса. Реклама показывается автоматически и не влияет на работу приложений.</p>
+  </div>
+
+  <h2 style="font-size:1rem;margin:26px 0 10px;color:#ff8098;">Блок 1 — R-A-20758551-1 (стандартный)</h2>
+  <div class="slot">
+    <div class="slot-title">Место для баннера</div>
+    <!-- Yandex.RTB R-A-20758551-1 -->
+    <div id="yandex_rtb_R-A-20758551-1"></div>
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-1",
+            "renderTo": "yandex_rtb_R-A-20758551-1"
+        })
+    })
+    </script>
+  </div>
+
+  <h2 style="font-size:1rem;margin:26px 0 10px;color:#ff8098;">Блок 2 — R-A-20758551-4 (рекламная лента)</h2>
+  <div class="slot">
+    <div class="slot-title">Место для ленты</div>
+    <!-- Yandex.RTB R-A-20758551-4 -->
+    <div id="yandex_rtb_R-A-20758551-4"></div>
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-4",
+            "renderTo": "yandex_rtb_R-A-20758551-4",
+            "type": "feed"
+        })
+    })
+    </script>
+  </div>
+
+  <h2 style="font-size:1rem;margin:26px 0 10px;color:#ff8098;">Блок 3 — R-A-20758551-5 (рекламная лента)</h2>
+  <div class="slot">
+    <div class="slot-title">Место для ленты</div>
+    <!-- Yandex.RTB R-A-20758551-5 -->
+    <div id="yandex_rtb_R-A-20758551-5"></div>
+    <script>
+    window.yaContextCb.push(() => {
+        Ya.Context.AdvManager.render({
+            "blockId": "R-A-20758551-5",
+            "renderTo": "yandex_rtb_R-A-20758551-5",
+            "type": "feed"
+        })
+    })
+    </script>
+  </div>
+</div>
+
+<script>
+(function () {
+  function set(id, text, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = cls;
+  }
+  function checkSlot(id) {
+    var el = document.getElementById(id);
+    if (!el) return "контейнер не найден";
+    var filled = el.children.length > 0 || (el.textContent || "").trim().length > 0;
+    if (filled) {
+      var h = el.getBoundingClientRect().height;
+      return { ok: true, text: "реклама появилась (высота " + Math.round(h) + " px)" };
+    }
+    return { ok: false, text: "пусто — Яндекс ничего не отрисовал" };
+  }
+  function run() {
+    var loader = document.getElementById("yaLoader");
+    var yaReady = !!(window.Ya && window.Ya.Context && window.Ya.Context.AdvManager);
+    set("st-ya", yaReady ? "доступен" : "НЕ доступен", yaReady ? "ok" : "bad");
+
+    if (yaReady) {
+      set("st-loader", "загружен", "ok");
+      set("st-block", "не обнаружен (скрипт Яндекса работает)", "ok");
+    } else {
+      set("st-loader", "НЕ загрузился", "bad");
+      set("st-block", "возможно, реклама заблокирована браузером/расширением", "bad");
+    }
+
+    [["st-b1", "yandex_rtb_R-A-20758551-1"],
+     ["st-b4", "yandex_rtb_R-A-20758551-4"],
+     ["st-b5", "yandex_rtb_R-A-20758551-5"]].forEach(function (pair) {
+      var r = checkSlot(pair[1]);
+      set(pair[0], r.text, r.ok ? "ok" : "bad");
+    });
+  }
+  setTimeout(run, 5000);
+  setTimeout(run, 15000);
+})();
+</script>
+</body>
+</html>
